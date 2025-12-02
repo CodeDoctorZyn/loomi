@@ -51,16 +51,32 @@ struct RootTabView: View {
                             
                             HStack {
                                 
-                                Text(currentMovie.name)
-                                    .font(.headline)
-                                    .fontWeight(.bold)
-                                Spacer()
+
                             }
-                            Image(currentMovie.posterLandscape)
-                                .resizable()
-                                .scaledToFill()
-                                .frame(width: 370, height: 240)
-                                .clipShape(.rect(cornerRadius: 20))
+                            ZStack(alignment: .bottom) {
+                                Image(currentMovie.posterLandscape)
+                                    .resizable()
+                                    .scaledToFill()
+                                    .frame(width: 370, height: 240)
+                                    .clipShape(RoundedRectangle(cornerRadius: 20))
+                                
+                                LinearGradient(
+                                    gradient: Gradient(colors: [Color.clear, Color.black.opacity(0.7)]),
+                                    startPoint: .top,
+                                    endPoint: .bottom
+                                )
+                                .clipShape(RoundedRectangle(cornerRadius: 20))
+                                
+                                HStack {
+                                        Spacer() // pushes text to the right
+                                        Text(currentMovie.name)
+                                        .font(.title2)
+                                            .foregroundColor(.white)
+                                            .font(.headline)
+                                            .fontWeight(.bold)
+                                    }
+                                .padding(10)
+                            }
                         }
                         .listRowSeparator(.hidden)
                     }
